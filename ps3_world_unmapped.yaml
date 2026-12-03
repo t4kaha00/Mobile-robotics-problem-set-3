@@ -1,0 +1,48 @@
+# PS3 world for Question 3B-III: identical to ps3_world.yaml plus one box that
+# is NOT in the supplied map (a pallet left on the planned route).
+# Every obstacle is an axis-aligned rectangle.  ps3_irsim_support.unmapped_rectangles()
+# returns the box so that it can be drawn, but it is never part of the planning map.
+world:
+  height: 10
+  width: 10
+  step_time: 0.1
+  sample_time: 0.1
+  offset: [0, 0]
+  control_mode: 'auto'
+  collision_mode: 'stop'
+
+robot:
+  - name: 'ps3_robot'
+    kinematics: {name: 'diff'}
+    shape: {name: 'circle', radius: 0.2}
+    state: [1.0, 1.0, 1.5707963267948966]
+    goal: [9.0, 9.0, 1.5707963267948966]
+    goal_threshold: 0.25
+    vel_max: [0.8, 1.5]
+    vel_min: [-0.2, -1.5]
+    acce: [1.0, 3.0]
+    sensors:
+      - name: 'lidar2d'
+        range_min: 0.05
+        range_max: 3.0
+        angle_range: 4.71238898038469
+        number: 91
+        noise: false
+        offset: [0.0, 0.0, 0.0]
+        plot:
+          alpha: 0.15
+    plot:
+      show_goal: true
+      show_trajectory: true
+      keep_traj_length: 2000
+
+obstacle:
+  - {name: 'wall_south', shape: {name: 'rectangle', length: 10.0, width: 0.2}, state: [5.0, 0.1, 0.0]}
+  - {name: 'wall_north', shape: {name: 'rectangle', length: 10.0, width: 0.2}, state: [5.0, 9.9, 0.0]}
+  - {name: 'wall_west',  shape: {name: 'rectangle', length: 0.2, width: 10.0}, state: [0.1, 5.0, 0.0]}
+  - {name: 'wall_east',  shape: {name: 'rectangle', length: 0.2, width: 10.0}, state: [9.9, 5.0, 0.0]}
+  - {name: 'shelf_A',    shape: {name: 'rectangle', length: 0.4, width: 6.8}, state: [3.0, 3.4, 0.0]}
+  - {name: 'shelf_B',    shape: {name: 'rectangle', length: 0.4, width: 6.8}, state: [6.6, 6.6, 0.0]}
+  - {name: 'pallet_1',   shape: {name: 'rectangle', length: 1.2, width: 0.8}, state: [4.8, 8.4, 0.0]}
+  - {name: 'pallet_2',   shape: {name: 'rectangle', length: 1.0, width: 1.0}, state: [8.6, 4.5, 0.0]}
+  - {name: 'unmapped_box', shape: {name: 'rectangle', length: 0.6, width: 0.6}, state: [5.25, 4.6, 0.0]}
